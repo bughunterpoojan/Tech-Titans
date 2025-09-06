@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Quizzes - Prakriti Quest</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #00b894;
+            --primary-dark: #00916e;
+            --secondary: #0984e3;
+            --secondary-dark: #0652dd;
+            --accent: #fd6e53;
+            --accent-dark: #e17055;
+            --yellow: #ffe066;
+            --yellow-dark: #f9ca24;
+            --purple: #a29bfe;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c5530;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #4CAF50;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a, .nav-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover, .nav-link:hover, nav a.active, .nav-link.active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            font-size: 2rem;
+            text-align: center;
+        }
+
+        .intro-text {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+
+        .quest-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .quest-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .quest-header {
+            padding: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .quest-water { background: var(--secondary); }
+        .quest-waste { background: var(--accent); }
+        .quest-energy { background: var(--yellow); color: var(--dark); }
+
+        .quest-body {
+            padding: 20px;
+        }
+
+        .quest-title {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .quest-desc {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .quest-progress {
+            background: var(--light);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .quest-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quiz-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .quiz-title {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .quiz-question {
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-option {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: var(--light);
+        }
+
+        .quiz-option.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quiz-option.correct {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .quiz-option.incorrect {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .quiz-feedback {
+            margin-bottom: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .quiz-feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .quiz-feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Set Selector Modal */
+        .set-select-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .set-select-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .set-select-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .set-select-title {
+            color: var(--primary);
+            font-size: 20px;
+        }
+
+        .set-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .set-button {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+        }
+
+        .set-button.water {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .set-button.waste {
+            background: var(--accent);
+            color: white;
+        }
+
+        .set-button.energy {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .set-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .set-button.completed {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .set-button.completed::after {
+            content: '✓';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--primary);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .set-progress {
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .set-button.locked {
+            background: #f5f5f5;
+            color: #999;
+            border: 2px solid #ddd;
+        }
+
+        .set-button.locked:hover {
+            transform: none;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .level-progress {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .level-bar {
+            height: 100%;
+            background: #4CAF50;
+            border-radius: 2px;
+            transition: width 0.3s ease;
+        }
+
+        .set-button.completed .level-bar {
+            background: #fff;
+        }
+
+        .set-button.locked .level-progress {
+            background: #e0e0e0;
+        }
+
+        .set-button.locked .level-bar {
+            background: #bbb;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 900px) {
+            .quests-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .set-select-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .set-select-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Prakriti Quest</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li><a href="#" id="logout-btn" class="nav-link">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <div class="container">
+        <main>
+            <h2 class="section-title">🌱 Environmental Quizzes</h2>
+            <p class="intro-text">
+                Test your knowledge and earn points by completing environmental quizzes. Each quiz has multiple sets to master! 
+                Complete all sets in a category to become an environmental expert.
+            </p>
+            <div class="quests-grid">
+                <!-- Water Conservation Quiz Card -->
+                <div class="quest-card">
+                    <div class="quest-header quest-water">
+                        <i class="fas fa-tint"></i>
+                        Water Conservation
+                    </div>
+                    <div class="quest-body">
+                        <h4 class="quest-title">💧 Water Conservation Mastery</h4>
+                        <p class="quest-desc">Master 5 sets of water conservation knowledge. Learn about usage, efficiency, and conservation techniques.</p>
+                        <div class="quest-progress">
+                            <div class="progress-bar" id="water-quest-progress" style="width: 0%"></div>
+                        </div>
+                        <div class="quest-stats">
+                            <span id="water-quest-percent">0% Complete</span>
+                            <span>150 XP</span>
+                        </div>
+                        <div style="margin: 10px 0; font-size: 0.9rem; color: #666;">
+                            📚 5 Quiz Sets Available
+                        </div>
+                        <button class="btn btn-small start-quiz" data-quiz="water">Start Quiz</button>
+                    </div>
+                </div>
+                <!-- Waste Management Quiz Card -->
+                <div class="quest-card">
+                    <div class="quest-header quest-waste">
+                        <i class="fas fa-recycle"></i>
+                        Waste Management
+                    </div>
+                    <div class="quest-body">
+                        <h4 class="quest-title">♻️ Waste Management Mastery</h4>
+                        <p class="quest-desc">Master 5 sets of waste reduction knowledge. Learn about recycling, composting, and waste prevention.</p>
+                        <div class="quest-progress">
+                            <div class="progress-bar" id="waste-quest-progress" style="width: 0%"></div>
+                        </div>
+                        <div class="quest-stats">
+                            <span id="waste-quest-percent">0% Complete</span>
+                            <span>125 XP</span>
+                        </div>
+                        <div style="margin: 10px 0; font-size: 0.9rem; color: #666;">
+                            📚 5 Quiz Sets Available
+                        </div>
+                        <button class="btn btn-small start-quiz" data-quiz="waste">Start Quiz</button>
+                    </div>
+                </div>
+                <!-- Energy Saving Quiz Card -->
+                <div class="quest-card">
+                    <div class="quest-header quest-energy">
+                        <i class="fas fa-bolt"></i>
+                        Energy Saving
+                    </div>
+                    <div class="quest-body">
+                        <h4 class="quest-title">⚡ Energy Saving Mastery</h4>
+                        <p class="quest-desc">Master 5 sets of energy conservation knowledge. Learn about efficiency, renewable energy, and smart usage.</p>
+                        <div class="quest-progress">
+                            <div class="progress-bar" id="energy-quest-progress" style="width: 0%"></div>
+                        </div>
+                        <div class="quest-stats">
+                            <span id="energy-quest-percent">0% Complete</span>
+                            <span>100 XP</span>
+                        </div>
+                        <div style="margin: 10px 0; font-size: 0.9rem; color: #666;">
+                            📚 5 Quiz Sets Available
+                        </div>
+                        <button class="btn btn-small start-quiz" data-quiz="energy">Start Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Quiz Container -->
+    <div id="quiz-container" class="quiz-container">
+        <div class="quiz-content">
+            <div class="quiz-header">
+                <h2 class="quiz-title" id="quiz-category">Quiz</h2>
+                <span id="quiz-progress">Question 1 of 5</span>
+            </div>
+            <div class="quiz-question" id="quiz-question"></div>
+            <div class="quiz-options" id="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+            <div class="quiz-nav">
+                <button class="btn btn-secondary" id="quiz-prev" style="display: none;">Previous</button>
+                <button class="btn" id="quiz-next">Next</button>
+                <button class="btn" id="quiz-submit" style="display: none;">Submit Quiz</button>
+                <button class="btn btn-secondary" id="quiz-leave" style="margin-left:10px;">Leave Quiz</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Set Selector Modal -->
+    <div id="set-select-modal" class="set-select-modal">
+        <div class="set-select-content">
+            <div class="set-select-header">
+                <h2 class="set-select-title" id="set-select-title">Select Quiz Set</h2>
+                <button class="btn btn-small" id="set-select-close">&times;</button>
+            </div>
+            <div class="set-select-grid" id="set-select-grid">
+                <!-- Set buttons will be added here dynamically -->
+            </div>
+            <button class="btn btn-secondary" id="reset-set-progress">Reset Progress</button>
+        </div>
+    </div>
+
+    <script>
+        // Complete quiz data
+        const quizData = {
+            water: [
+                [
+                    { question: "How much water can a leaking tap waste per day?", options: ["Up to 60 liters", "Up to 20 liters", "Up to 10 liters", "Up to 5 liters"], correct: 0, explanation: "A leaking tap can waste up to 60 liters of water per day." },
+                    { question: "Which of these uses the most water in a typical household?", options: ["Shower", "Toilet flush", "Washing machine", "Dishwasher"], correct: 2, explanation: "A washing machine uses about 50 gallons per load, making it one of the biggest water consumers." },
+                    { question: "What is the most water-efficient way to wash dishes?", options: ["Hand washing with running water", "Using a dishwasher", "Using a basin for washing", "Using disposable plates"], correct: 1, explanation: "Energy Star certified dishwashers use less than 4 gallons per load, much less than hand washing." },
+                    { question: "How much water does a 5-minute shower typically use?", options: ["50-100 liters", "25-50 liters", "10-25 liters", "5-10 liters"], correct: 1, explanation: "A 5-minute shower typically uses 25-50 liters of water, depending on the showerhead flow rate." },
+                    { question: "What percentage of Earth's water is fresh water?", options: ["10%", "5%", "3%", "1%"], correct: 2, explanation: "Only about 3% of Earth's water is fresh water, and most of that is frozen in ice caps." }
+                ],
+                [
+                    { question: "Which method saves the most water for lawn irrigation?", options: ["Sprinkler system", "Drip irrigation", "Hand watering", "Soaker hoses"], correct: 1, explanation: "Drip irrigation is the most efficient method, delivering water directly to plant roots with minimal waste." },
+                    { question: "What time of day is best for watering plants?", options: ["Midday", "Evening", "Early morning", "Late night"], correct: 2, explanation: "Early morning watering reduces evaporation and gives plants time to absorb water before the heat of the day." },
+                    { question: "How much water can rainwater harvesting save annually for an average household?", options: ["500-1000 liters", "2000-5000 liters", "10000-20000 liters", "50000+ liters"], correct: 2, explanation: "Rainwater harvesting can save 10,000-20,000 liters annually for an average household." },
+                    { question: "Which appliance uses the least water per load?", options: ["Top-loading washer", "Front-loading washer", "Dishwasher", "Hand washing"], correct: 1, explanation: "Front-loading washers use about 40% less water than top-loading models." },
+                    { question: "What is greywater?", options: ["Dirty water from toilets", "Water from sinks and showers", "Rainwater runoff", "Contaminated groundwater"], correct: 1, explanation: "Greywater is relatively clean wastewater from bathroom sinks, showers, tubs, and washing machines that can be reused for irrigation." }
+                ],
+                [
+                    { question: "How long should you run the tap to get cold water?", options: ["Until it's ice cold", "30 seconds maximum", "1-2 minutes", "As little as possible"], correct: 3, explanation: "Run the tap as little as possible to get cold water. Consider keeping a pitcher of water in the refrigerator." },
+                    { question: "Which toilet flush mechanism saves the most water?", options: ["Single flush", "Dual flush", "Pressure-assist", "Gravity flush"], correct: 1, explanation: "Dual flush toilets allow you to use less water for liquid waste and more for solid waste." },
+                    { question: "What's the water footprint of a single hamburger?", options: ["100 liters", "500 liters", "1000 liters", "2400 liters"], correct: 3, explanation: "A single hamburger has a water footprint of about 2,400 liters due to water used in beef production." },
+                    { question: "How much water can a low-flow showerhead save per minute?", options: ["1-2 liters", "3-5 liters", "6-8 liters", "10+ liters"], correct: 2, explanation: "Low-flow showerheads can save 6-8 liters per minute compared to standard showerheads." },
+                    { question: "What percentage of household water use is for outdoor purposes?", options: ["10%", "20%", "30%", "40%"], correct: 2, explanation: "About 30% of household water use is for outdoor purposes, mainly lawn and garden irrigation." }
+                ],
+                [
+                    { question: "Which plants require the least water in landscaping?", options: ["Grass lawns", "Native plants", "Exotic flowers", "Vegetable gardens"], correct: 1, explanation: "Native plants are adapted to local climate conditions and typically require much less water than non-native species." },
+                    { question: "How often should you check for leaks in your home?", options: ["Once a year", "Every six months", "Monthly", "Weekly"], correct: 2, explanation: "Monthly leak checks can help identify problems early and prevent significant water waste." },
+                    { question: "What is the most effective mulch for water conservation?", options: ["Grass clippings", "Wood chips", "Plastic sheeting", "Gravel"], correct: 1, explanation: "Organic mulches like wood chips retain moisture better and improve soil health." },
+                    { question: "How much water does a dripping faucet waste per year?", options: ["100 liters", "1,000 liters", "5,000 liters", "10,000 liters"], correct: 2, explanation: "A dripping faucet can waste over 5,000 liters of water per year." },
+                    { question: "Which car washing method uses the least water?", options: ["Garden hose", "Pressure washer", "Commercial car wash", "Bucket and sponge"], correct: 3, explanation: "Using a bucket and sponge uses the least water, typically 2-3 buckets compared to running hose water." }
+                ],
+                [
+                    { question: "What is water stress?", options: ["Water pollution", "Water scarcity in a region", "Contaminated water", "Hard water problems"], correct: 1, explanation: "Water stress occurs when the demand for water exceeds the available amount during a certain period." },
+                    { question: "How much of your daily water use can be reduced with simple conservation measures?", options: ["5-10%", "15-20%", "25-30%", "40-50%"], correct: 2, explanation: "Simple conservation measures can reduce household water use by 25-30% without major lifestyle changes." },
+                    { question: "Which industry uses the most water globally?", options: ["Manufacturing", "Agriculture", "Energy production", "Municipal use"], correct: 1, explanation: "Agriculture accounts for approximately 70% of global freshwater use." },
+                    { question: "What is virtual water?", options: ["Computer simulated water", "Hidden water in products", "Recycled water", "Purified water"], correct: 1, explanation: "Virtual water refers to the hidden flow of water in food or other commodities traded from one place to another." },
+                    { question: "How many people worldwide lack access to clean water?", options: ["500 million", "1 billion", "2 billion", "3 billion"], correct: 2, explanation: "Approximately 2 billion people worldwide lack access to safely managed drinking water at home." }
+                ]
+            ],
+            waste: [
+                [
+                    { question: "What percentage of household waste can typically be recycled?", options: ["30%", "50%", "70%", "90%"], correct: 2, explanation: "About 70% of household waste can be recycled or composted with proper sorting." },
+                    { question: "How long does it take for a plastic bottle to decompose?", options: ["50 years", "100 years", "450 years", "1000 years"], correct: 2, explanation: "Plastic bottles take approximately 450 years to decompose in a landfill." },
+                    { question: "Which material can be recycled indefinitely without losing quality?", options: ["Paper", "Plastic", "Glass", "Cardboard"], correct: 2, explanation: "Glass can be recycled indefinitely without any loss in quality or purity." },
+                    { question: "What is the 3 R's principle in waste management?", options: ["Recycle, Reuse, Reduce", "Reduce, Reuse, Recycle", "Reuse, Reduce, Recycle", "Reduce, Recycle, Reuse"], correct: 1, explanation: "The correct order is Reduce, Reuse, Recycle - prioritizing waste prevention first." },
+                    { question: "Which composting method is best for small apartments?", options: ["Outdoor bin", "Vermicomposting", "Tumbler composter", "Pile composting"], correct: 1, explanation: "Vermicomposting (worm composting) is ideal for small spaces and can be done indoors." }
+                ],
+                [
+                    { question: "How much food waste does the average household produce per week?", options: ["1-2 kg", "3-4 kg", "5-6 kg", "7-8 kg"], correct: 2, explanation: "The average household wastes about 5-6 kg of food per week, much of which could be prevented." },
+                    { question: "Which items should NOT go in a home compost bin?", options: ["Fruit peels", "Meat scraps", "Coffee grounds", "Eggshells"], correct: 1, explanation: "Meat scraps should not go in home compost as they can attract pests and create odors." },
+                    { question: "What does the recycling symbol with number 1 mean?", options: ["PET plastic", "HDPE plastic", "PVC plastic", "LDPE plastic"], correct: 0, explanation: "The number 1 recycling symbol indicates PET (Polyethylene Terephthalate) plastic, commonly used for water bottles." },
+                    { question: "How much energy can recycling one aluminum can save?", options: ["Enough to power a TV for 1 hour", "Enough to power a TV for 3 hours", "Enough to power a TV for 6 hours", "Enough to power a TV for 12 hours"], correct: 1, explanation: "Recycling one aluminum can saves enough energy to power a television for three hours." },
+                    { question: "What is the best way to reduce packaging waste?", options: ["Recycle everything", "Buy in bulk", "Choose products with less packaging", "Both B and C"], correct: 3, explanation: "Both buying in bulk and choosing products with minimal packaging help reduce waste at the source." }
+                ],
+                [
+                    { question: "Which type of bag is most environmentally friendly for groceries?", options: ["Paper bags", "Plastic bags", "Reusable cloth bags", "Biodegradable plastic bags"], correct: 2, explanation: "Reusable cloth bags have the lowest environmental impact when used repeatedly." },
+                    { question: "How long does it take for organic waste to decompose in a landfill?", options: ["1-2 weeks", "1-2 months", "6-12 months", "2-5 years"], correct: 3, explanation: "In anaerobic landfill conditions, organic waste takes 2-5 years to decompose, much longer than in proper compost." },
+                    { question: "What percentage of electronic waste is properly recycled globally?", options: ["10%", "20%", "30%", "50%"], correct: 1, explanation: "Only about 20% of electronic waste is properly recycled globally, despite containing valuable materials." },
+                    { question: "Which country produces the most plastic waste per person?", options: ["China", "United States", "India", "Indonesia"], correct: 1, explanation: "The United States produces the most plastic waste per person, despite having recycling programs." },
+                    { question: "What is upcycling?", options: ["Recycling plastic", "Creating something new from waste", "Composting organic matter", "Reducing waste production"], correct: 1, explanation: "Upcycling means creating something of higher value or quality from waste materials." }
+                ],
+                [
+                    { question: "How much plastic waste enters the ocean every minute?", options: ["One garbage truck", "Two garbage trucks", "Five garbage trucks", "Ten garbage trucks"], correct: 0, explanation: "Approximately one garbage truck worth of plastic waste enters the ocean every minute." },
+                    { question: "Which items are commonly contaminated in recycling bins?", options: ["Pizza boxes with grease", "Plastic bags in bins", "Food containers with residue", "All of the above"], correct: 3, explanation: "All these items can contaminate recycling streams and should be properly cleaned or disposed of separately." },
+                    { question: "What is the Great Pacific Garbage Patch?", options: ["A recycling facility", "An ocean garbage collection area", "A floating mass of plastic debris", "A waste management company"], correct: 2, explanation: "The Great Pacific Garbage Patch is a massive accumulation of plastic debris in the Pacific Ocean." },
+                    { question: "How much does the average person throw away per day?", options: ["1 kg", "2 kg", "3 kg", "4 kg"], correct: 2, explanation: "The average person in developed countries throws away about 3 kg of waste per day." },
+                    { question: "Which material takes the longest to decompose?", options: ["Aluminum cans", "Glass bottles", "Plastic bags", "Styrofoam"], correct: 1, explanation: "Glass bottles can take up to 1 million years to decompose, making them essentially permanent in landfills." }
+                ],
+                [
+                    { question: "What is planned obsolescence?", options: ["Planning waste collection", "Designing products to break down", "Scheduling recycling", "Planning composting"], correct: 1, explanation: "Planned obsolescence is the practice of designing products with artificially limited useful lives to encourage frequent replacement." },
+                    { question: "How much food waste could feed how many hungry people globally?", options: ["1 billion", "2 billion", "3 billion", "4 billion"], correct: 2, explanation: "The amount of food wasted globally could feed 3 billion people, highlighting the massive scale of waste." },
+                    { question: "Which packaging material has the lowest carbon footprint?", options: ["Plastic", "Aluminum", "Glass", "Cardboard"], correct: 3, explanation: "Cardboard packaging generally has the lowest carbon footprint, especially when made from recycled materials." },
+                    { question: "What is a circular economy?", options: ["Round packaging", "Recycling in circles", "Minimizing waste through reuse", "Circular garbage collection"], correct: 2, explanation: "A circular economy aims to minimize waste by keeping materials in use through reuse, repair, and recycling." },
+                    { question: "How many times can paper be recycled before the fibers become too short?", options: ["3-5 times", "5-7 times", "7-10 times", "Unlimited"], correct: 1, explanation: "Paper can typically be recycled 5-7 times before the fibers become too short to make new paper." }
+                ]
+            ],
+            energy: [
+                [
+                    { question: "Which appliance typically uses the most energy in a home?", options: ["Refrigerator", "Air conditioning", "Water heater", "Television"], correct: 1, explanation: "Air conditioning systems typically consume the most energy in homes, especially in hot climates." },
+                    { question: "How much energy can LED bulbs save compared to incandescent bulbs?", options: ["50%", "75%", "85%", "95%"], correct: 2, explanation: "LED bulbs use about 85% less energy than traditional incandescent bulbs." },
+                    { question: "What is the most efficient temperature for a refrigerator?", options: ["1-2°C", "3-4°C", "5-6°C", "7-8°C"], correct: 1, explanation: "The most efficient temperature for a refrigerator is 3-4°C, balancing food safety with energy consumption." },
+                    { question: "Which renewable energy source is the fastest growing?", options: ["Solar", "Wind", "Hydroelectric", "Geothermal"], correct: 0, explanation: "Solar energy is the fastest growing renewable energy source globally due to decreasing costs and improving technology." },
+                    { question: "How much can unplugging devices save on your electricity bill?", options: ["1-3%", "5-10%", "15-20%", "25-30%"], correct: 1, explanation: "Unplugging devices when not in use can save 5-10% on your electricity bill by eliminating phantom loads." }
+                ],
+                [
+                    { question: "What is the ideal temperature setting for home heating in winter?", options: ["18°C", "20°C", "22°C", "24°C"], correct: 1, explanation: "Setting your thermostat to 20°C during winter provides comfort while minimizing energy use." },
+                    { question: "Which insulation type is most effective for energy conservation?", options: ["Fiberglass", "Foam", "Cellulose", "Reflective"], correct: 1, explanation: "Foam insulation typically provides the best R-value per inch and creates effective air barriers." },
+                    { question: "How much energy can proper insulation save annually?", options: ["10-20%", "20-30%", "30-50%", "50-70%"], correct: 2, explanation: "Proper insulation can reduce heating and cooling costs by 30-50% annually." },
+                    { question: "Which cooking method uses the least energy?", options: ["Oven", "Stovetop", "Microwave", "Slow cooker"], correct: 2, explanation: "Microwaves use about 50% less energy than conventional ovens for cooking small portions." },
+                    { question: "What is phantom load?", options: ["Heavy electrical usage", "Energy used by plugged-in devices when off", "Power surges", "Electrical grid overload"], correct: 1, explanation: "Phantom load is the energy consumed by electronic devices when they're plugged in but turned off or in standby mode." }
+                ],
+                [
+                    { question: "Which window covering saves the most energy?", options: ["Blinds", "Curtains", "Reflective film", "Cellular shades"], correct: 3, explanation: "Cellular shades create air pockets that provide excellent insulation for windows." },
+                    { question: "How much can a programmable thermostat save on energy costs?", options: ["5%", "10%", "15%", "20%"], correct: 1, explanation: "A programmable thermostat can save about 10% on heating and cooling costs through automatic temperature adjustments." },
+                    { question: "Which appliance should you run during off-peak hours?", options: ["Refrigerator", "Dishwasher", "Coffee maker", "Television"], correct: 1, explanation: "Dishwashers and washing machines should be run during off-peak hours when electricity rates are lower." },
+                    { question: "What is the most energy-efficient way to heat water?", options: ["Electric water heater", "Gas water heater", "Solar water heater", "Heat pump water heater"], correct: 2, explanation: "Solar water heaters are the most energy-efficient, using free solar energy to heat water." },
+                    { question: "How often should you clean or replace HVAC filters?", options: ["Every 6 months", "Every 3 months", "Monthly", "Weekly"], correct: 1, explanation: "HVAC filters should be cleaned or replaced every 3 months to maintain efficiency and air quality." }
+                ],
+                [
+                    { question: "Which home energy audit method is most comprehensive?", options: ["DIY checklist", "Online calculator", "Professional energy audit", "Utility bill analysis"], correct: 2, explanation: "Professional energy audits use specialized tools like thermal cameras to identify all energy loss areas." },
+                    { question: "What percentage of home energy use is for heating and cooling?", options: ["30%", "48%", "65%", "80%"], correct: 1, explanation: "Heating and cooling account for about 48% of average home energy use." },
+                    { question: "Which solar panel orientation is most efficient?", options: ["North-facing", "South-facing", "East-facing", "West-facing"], correct: 1, explanation: "In the Northern Hemisphere, south-facing solar panels receive the most sunlight throughout the day." },
+                    { question: "How much can weather stripping save on energy costs?", options: ["2-5%", "5-10%", "10-15%", "15-20%"], correct: 2, explanation: "Proper weather stripping can save 10-15% on heating and cooling costs by preventing air leaks." },
+                    { question: "Which smart home technology saves the most energy?", options: ["Smart lights", "Smart thermostats", "Smart plugs", "Smart appliances"], correct: 1, explanation: "Smart thermostats typically provide the largest energy savings by optimizing heating and cooling schedules." }
+                ],
+                [
+                    { question: "What is net metering?", options: ["Measuring energy usage", "Selling excess solar power back to the grid", "Smart meter technology", "Energy efficiency rating"], correct: 1, explanation: "Net metering allows homeowners with solar panels to sell excess electricity back to the utility grid." },
+                    { question: "Which building material provides the best thermal mass?", options: ["Wood", "Steel", "Concrete", "Fiberglass"], correct: 2, explanation: "Concrete has excellent thermal mass properties, storing heat during the day and releasing it at night." },
+                    { question: "How much energy can Energy Star appliances save?", options: ["5-15%", "10-25%", "20-40%", "30-50%"], correct: 2, explanation: "Energy Star appliances typically use 20-40% less energy than standard models." },
+                    { question: "What is the payback period for solar panels?", options: ["2-4 years", "5-8 years", "8-12 years", "15-20 years"], correct: 2, explanation: "The typical payback period for solar panels is 8-12 years, depending on location and incentives." },
+                    { question: "Which transportation mode has the lowest energy consumption per person?", options: ["Car", "Bus", "Train", "Bicycle"], correct: 3, explanation: "Bicycles have the lowest energy consumption per person-mile, requiring only human power." }
+                ]
+            ]
+        };
+
+        let currentQuiz = null;
+        let currentSet = 0;
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let score = 0;
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            updateProgress();
+        });
+
+        // Update quiz progress display
+        function updateProgress() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const quizzes = currentUser.quizzes;
+
+            // Calculate progress based on completed sets (passed quizzes)
+            const waterCompleted = quizzes[0].reduce((sum, val) => sum + val, 0);
+            const waterPercent = waterCompleted * 20; // Each set = 20%
+            document.getElementById('water-quest-progress').style.width = waterPercent + '%';
+            document.getElementById('water-quest-percent').textContent = waterPercent + '% Complete';
+
+            const wasteCompleted = quizzes[1].reduce((sum, val) => sum + val, 0);
+            const wastePercent = wasteCompleted * 20; // Each set = 20%
+            document.getElementById('waste-quest-progress').style.width = wastePercent + '%';
+            document.getElementById('waste-quest-percent').textContent = wastePercent + '% Complete';
+
+            const energyCompleted = quizzes[2].reduce((sum, val) => sum + val, 0);
+            const energyPercent = energyCompleted * 20; // Each set = 20%
+            document.getElementById('energy-quest-progress').style.width = energyPercent + '%';
+            document.getElementById('energy-quest-percent').textContent = energyPercent + '% Complete';
+        }
+
+        // Start quiz button handlers
+        document.querySelectorAll('.start-quiz').forEach(button => {
+            button.addEventListener('click', function() {
+                const quizType = this.dataset.quiz;
+                showSetSelector(quizType);
+            });
+        });
+
+        // Show set selector modal
+        function showSetSelector(quizType) {
+            currentQuiz = quizType;
+            const modal = document.getElementById('set-select-modal');
+            const title = document.getElementById('set-select-title');
+            const grid = document.getElementById('set-select-grid');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            title.textContent = `Select ${quizType.charAt(0).toUpperCase() + quizType.slice(1)} Quiz Level`;
+            
+            grid.innerHTML = '';
+            
+            const quizIndex = quizType === 'water' ? 0 : quizType === 'waste' ? 1 : 2;
+            const completedSets = currentUser.quizzes[quizIndex];
+            
+            // Calculate which sets are unlocked (sequential unlocking)
+            let nextUnlockedSet = 0;
+            for (let i = 0; i < 5; i++) {
+                if (completedSets[i] === 1) {
+                    nextUnlockedSet = i + 1;
+                }
+            }
+            
+            for (let i = 0; i < 5; i++) {
+                const button = document.createElement('button');
+                const isCompleted = completedSets[i] === 1;
+                const isUnlocked = i <= nextUnlockedSet;
+                const isLocked = !isUnlocked;
+                
+                button.className = `set-button ${quizType} ${isCompleted ? 'completed' : ''} ${isLocked ? 'locked' : ''}`;
+                
+                let statusText = '';
+                let progressPercent = 0;
+                
+                if (isCompleted) {
+                    statusText = 'Completed';
+                    progressPercent = 100;
+                } else if (isUnlocked) {
+                    statusText = 'Available';
+                    progressPercent = 0;
+                } else {
+                    statusText = 'Locked';
+                    progressPercent = 0;
+                }
+                
+                button.innerHTML = `
+                    <div>Level ${i + 1}</div>
+                    <div class="set-progress">${statusText}</div>
+                    <div class="level-progress">
+                        <div class="level-bar" style="width: ${progressPercent}%"></div>
+                    </div>
+                `;
+                
+                if (isUnlocked) {
+                    button.addEventListener('click', () => {
+                        currentSet = i;
+                        modal.style.display = 'none';
+                        startQuiz();
+                    });
+                } else {
+                    button.style.opacity = '0.5';
+                    button.style.cursor = 'not-allowed';
+                    button.addEventListener('click', () => {
+                        alert(`Complete Level ${i} first to unlock this level!`);
+                    });
+                }
+                
+                grid.appendChild(button);
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        // Start the actual quiz
+        function startQuiz() {
+            const quizContainer = document.getElementById('quiz-container');
+            currentQuestion = 0;
+            userAnswers = [];
+            score = 0;
+            
+            document.getElementById('quiz-category').textContent = `${currentQuiz.charAt(0).toUpperCase() + currentQuiz.slice(1)} Quiz - Set ${currentSet + 1}`;
+            
+            showQuestion();
+            quizContainer.style.display = 'flex';
+        }
+
+        // Show current question
+        function showQuestion() {
+            const question = quizData[currentQuiz][currentSet][currentQuestion];
+            
+            document.getElementById('quiz-progress').textContent = `Question ${currentQuestion + 1} of 5`;
+            document.getElementById('quiz-question').textContent = question.question;
+            
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.className = 'quiz-option';
+                button.textContent = option;
+                button.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(button);
+            });
+            
+            // Reset feedback and navigation
+            document.getElementById('quiz-feedback').style.display = 'none';
+            document.getElementById('quiz-prev').style.display = currentQuestion > 0 ? 'inline-block' : 'none';
+            document.getElementById('quiz-next').style.display = 'none';
+            document.getElementById('quiz-submit').style.display = 'none';
+        }
+
+        // Handle option selection
+        function selectOption(selectedIndex) {
+            const options = document.querySelectorAll('.quiz-option');
+            const question = quizData[currentQuiz][currentSet][currentQuestion];
+            
+            // Remove previous selections
+            options.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Mark selected option
+            options[selectedIndex].classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestion] = selectedIndex;
+            
+            // Show feedback after a short delay
+            setTimeout(() => {
+                showFeedback(selectedIndex, question.correct, question.explanation);
+            }, 500);
+        }
+
+        // Show feedback for the answer
+        function showFeedback(selectedIndex, correctIndex, explanation) {
+            const options = document.querySelectorAll('.quiz-option');
+            const feedback = document.getElementById('quiz-feedback');
+            
+            // Mark correct and incorrect answers
+            options[correctIndex].classList.add('correct');
+            if (selectedIndex !== correctIndex) {
+                options[selectedIndex].classList.add('incorrect');
+            }
+            
+            // Show feedback
+            const isCorrect = selectedIndex === correctIndex;
+            feedback.className = `quiz-feedback ${isCorrect ? 'correct' : 'incorrect'}`;
+            feedback.innerHTML = `
+                <strong>${isCorrect ? 'Correct!' : 'Incorrect'}</strong><br>
+                ${explanation}
+            `;
+            feedback.style.display = 'block';
+            
+            if (isCorrect) {
+                score++;
+            }
+            
+            // Show navigation
+            if (currentQuestion < 4) {
+                document.getElementById('quiz-next').style.display = 'inline-block';
+            } else {
+                document.getElementById('quiz-submit').style.display = 'inline-block';
+            }
+        }
+
+        // Quiz navigation
+        document.getElementById('quiz-next').addEventListener('click', function() {
+            currentQuestion++;
+            showQuestion();
+        });
+
+        document.getElementById('quiz-prev').addEventListener('click', function() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        });
+
+        document.getElementById('quiz-submit').addEventListener('click', function() {
+            completeQuiz();
+        });
+
+        document.getElementById('quiz-leave').addEventListener('click', function() {
+            if (confirm('Are you sure you want to leave this quiz? Your progress will be lost.')) {
+                document.getElementById('quiz-container').style.display = 'none';
+            }
+        });
+
+        // Complete quiz and update progress
+        function completeQuiz() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const quizIndex = currentQuiz === 'water' ? 0 : currentQuiz === 'waste' ? 1 : 2;
+            const pointsEarned = score * 20; // 20 points per correct answer
+            const percentage = (score / 5) * 100; // Calculate percentage
+            const minimumRequired = 40; // 40% minimum to pass (2 out of 5 questions)
+            const passed = percentage >= minimumRequired;
+            
+            // Store detailed quiz results for review
+            const quizResults = {
+                quizType: currentQuiz,
+                setNumber: currentSet + 1,
+                score: score,
+                totalQuestions: 5,
+                percentage: percentage,
+                passed: passed,
+                pointsEarned: pointsEarned,
+                completedAt: new Date().toISOString(),
+                questions: []
+            };
+            
+            // Store each question with user's answer and correct answer
+            for (let i = 0; i < 5; i++) {
+                const question = quizData[currentQuiz][currentSet][i];
+                const userAnswerIndex = userAnswers[i];
+                const isCorrect = userAnswerIndex === question.correct;
+                
+                quizResults.questions.push({
+                    question: question.question,
+                    options: question.options,
+                    userAnswer: userAnswerIndex !== undefined ? question.options[userAnswerIndex] : 'Not answered',
+                    correctAnswer: question.options[question.correct],
+                    explanation: question.explanation,
+                    isCorrect: isCorrect
+                });
+            }
+            
+            // Initialize quiz history if it doesn't exist
+            if (!currentUser.quizHistory) {
+                currentUser.quizHistory = [];
+            }
+            
+            // Add quiz results to history (most recent first)
+            currentUser.quizHistory.unshift(quizResults);
+            
+            // Keep only last 20 quiz attempts to prevent storage bloat
+            if (currentUser.quizHistory.length > 20) {
+                currentUser.quizHistory = currentUser.quizHistory.slice(0, 20);
+            }
+            
+            // Only mark set as completed if user passed (40% or higher)
+            if (passed) {
+                currentUser.quizzes[quizIndex][currentSet] = 1;
+                
+                // Award points only if passed
+                currentUser.points += pointsEarned;
+                
+                // Update impact stats only if passed
+                if (currentQuiz === 'water') {
+                    currentUser.impact.waterSaved += score * 10;
+                } else if (currentQuiz === 'waste') {
+                    currentUser.impact.wasteReduced += score * 2;
+                } else if (currentQuiz === 'energy') {
+                    currentUser.impact.energySaved += score * 5;
+                }
+                
+                // Check for badges only if passed
+                checkBadges(currentUser);
+            }
+            
+            // Save progress
+            const users = JSON.parse(localStorage.getItem('users'));
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            users[userIndex] = currentUser;
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            // Show completion message with pass/fail status
+            let message = `Quiz Complete!\n\nScore: ${score}/5 (${percentage.toFixed(1)}%)\n`;
+            if (passed) {
+                message += `✅ PASSED! (Minimum 40% required)\nPoints Earned: ${pointsEarned}\n\nGreat job learning about ${currentQuiz}!`;
+            } else {
+                message += `❌ FAILED (Minimum 40% required)\nPoints Earned: 0\n\nPlease try again to improve your score!`;
+            }
+            alert(message);
+            
+            // Close quiz and update display
+            document.getElementById('quiz-container').style.display = 'none';
+            updateProgress();
+        }
+
+        // Check for new badges
+        function checkBadges(user) {
+            const badges = user.badges || [];
+            
+            // Water badges
+            if (user.quizzes[0].reduce((sum, val) => sum + val, 0) >= 3 && !badges.includes('Water Saver')) {
+                badges.push('Water Saver');
+            }
+            if (user.quizzes[0].reduce((sum, val) => sum + val, 0) === 5 && !badges.includes('Water Master')) {
+                badges.push('Water Master');
+            }
+            
+            // Waste badges
+            if (user.quizzes[1].reduce((sum, val) => sum + val, 0) >= 3 && !badges.includes('Waste Warrior')) {
+                badges.push('Waste Warrior');
+            }
+            if (user.quizzes[1].reduce((sum, val) => sum + val, 0) === 5 && !badges.includes('Recycling Pro')) {
+                badges.push('Recycling Pro');
+            }
+            
+            // Energy badges
+            if (user.quizzes[2].reduce((sum, val) => sum + val, 0) >= 3 && !badges.includes('Energy Saver')) {
+                badges.push('Energy Saver');
+            }
+            if (user.quizzes[2].reduce((sum, val) => sum + val, 0) === 5 && !badges.includes('Green Energy Expert')) {
+                badges.push('Green Energy Expert');
+            }
+            
+            // Overall badges
+            const totalQuizzes = user.quizzes[0].reduce((sum, val) => sum + val, 0) + 
+                               user.quizzes[1].reduce((sum, val) => sum + val, 0) + 
+                               user.quizzes[2].reduce((sum, val) => sum + val, 0);
+            
+            if (totalQuizzes >= 5 && !badges.includes('Eco Warrior')) {
+                badges.push('Eco Warrior');
+            }
+            if (totalQuizzes === 15 && !badges.includes('Environmental Expert')) {
+                badges.push('Environmental Expert');
+            }
+            
+            user.badges = badges;
+        }
+
+        // Modal handlers
+        document.getElementById('set-select-close').addEventListener('click', function() {
+            document.getElementById('set-select-modal').style.display = 'none';
+        });
+
+        document.getElementById('reset-set-progress').addEventListener('click', function() {
+            if (confirm('Are you sure you want to reset your progress for this quiz category? This cannot be undone.')) {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                const quizIndex = currentQuiz === 'water' ? 0 : currentQuiz === 'waste' ? 1 : 2;
+                currentUser.quizzes[quizIndex] = [0, 0, 0, 0, 0];
+                
+                // Save changes
+                const users = JSON.parse(localStorage.getItem('users'));
+                const userIndex = users.findIndex(u => u.email === currentUser.email);
+                users[userIndex] = currentUser;
+                localStorage.setItem('users', JSON.stringify(users));
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update display
+                updateProgress();
+                document.getElementById('set-select-modal').style.display = 'none';
+                
+                alert('Progress reset successfully!');
+            }
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const setModal = document.getElementById('set-select-modal');
+            const quizContainer = document.getElementById('quiz-container');
+            
+            if (e.target === setModal) {
+                setModal.style.display = 'none';
+            }
+        });
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

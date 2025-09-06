@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Studies Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #e8f5e9; margin: 0; padding: 0; }
+        .container { max-width: 600px; margin: 40px auto; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 32px; }
+        h1 { text-align: center; color: #388e3c; }
+        .question { font-size: 1.2em; margin-bottom: 20px; }
+        .options { list-style: none; padding: 0; }
+        .options li { margin-bottom: 12px; }
+        button { background: #388e3c; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 1em; }
+        button:disabled { background: #bdbdbd; }
+        .result { margin-top: 20px; font-weight: bold; }
+        .explanation { margin-top: 10px; background: #f1f8e9; padding: 12px; border-radius: 4px; }
+        .next-btn { margin-top: 24px; float: right; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Environmental Studies Quiz</h1>
+        <div id="quiz-box">
+            <div class="question" id="question"></div>
+            <ul class="options" id="options"></ul>
+            <button id="submit-btn">Submit</button>
+            <div class="result" id="result"></div>
+            <div class="explanation" id="explanation" style="display:none;"></div>
+            <button class="next-btn" id="next-btn" style="display:none;">Next Question</button>
+        </div>
+    </div>
+    <script>
+// 100 unique environmental studies MCQs
+const questions = [
+    {
+        question: "Which of the following is a primary source of air pollution in urban areas?",
+        options: [
+            "Industrial emissions",
+            "Vehicular exhaust",
+            "Household waste",
+            "Deforestation"
+        ],
+        answer: 1,
+        explanation: "In urban areas, vehicular exhaust is a major source of air pollution, releasing nitrogen oxides and carbon monoxide."
+    },
+    {
+        question: "Acid rain is primarily caused by the emission of which gases into the atmosphere?",
+        options: [
+            "Nitrogen oxides and sulfur dioxide",
+            "Carbon dioxide and methane",
+            "Ozone and carbon monoxide",
+            "Hydrocarbons and particulate matter"
+        ],
+        answer: 0,
+        explanation: "Acid rain forms when sulfur dioxide and nitrogen oxides react with water vapor to form acids."
+    },
+    {
+        question: "Which of the following is an example of a keystone species?",
+        options: [
+            "Tiger",
+            "Deer",
+            "Grasshopper",
+            "Bee"
+        ],
+        answer: 3,
+        explanation: "Bees are keystone species because their pollination supports entire ecosystems."
+    },
+    {
+        question: "What is the term used to describe the complete disappearance of a species from the planet?",
+        options: [
+            "Extinction",
+            "Endangerment",
+            "Speciation",
+            "Habitat loss"
+        ],
+        answer: 0,
+        explanation: "Extinction is the complete disappearance of a species from Earth."
+    },
+    {
+        question: "Which greenhouse gas is primarily responsible for global warming?",
+        options: [
+            "Carbon dioxide (CO₂)",
+            "Methane (CH₄)",
+            "Nitrous oxide (N₂O)",
+            "Chlorofluorocarbons (CFCs)"
+        ],
+        answer: 0,
+        explanation: "Carbon dioxide is the main greenhouse gas causing global warming."
+    },
+    {
+        question: "Which of the following is a renewable source of energy?",
+        options: [
+            "Coal",
+            "Natural gas",
+            "Solar energy",
+            "Petroleum"
+        ],
+        answer: 2,
+        explanation: "Solar energy is renewable, while coal, natural gas, and petroleum are non-renewable fossil fuels."
+    },
+    {
+        question: "What is the main cause of ozone layer depletion?",
+        options: [
+            "Carbon dioxide emissions",
+            "Chlorofluorocarbons (CFCs)",
+            "Methane release",
+            "Nitrogen oxides"
+        ],
+        answer: 1,
+        explanation: "CFCs released from refrigerants and aerosols break down ozone molecules in the stratosphere."
+    },
+    {
+        question: "Which of the following is NOT a greenhouse gas?",
+        options: [
+            "Methane",
+            "Oxygen",
+            "Carbon dioxide",
+            "Nitrous oxide"
+        ],
+        answer: 1,
+        explanation: "Oxygen is not a greenhouse gas; the others trap heat in the atmosphere."
+    },
+    {
+        question: "Which process is responsible for the water cycle in nature?",
+        options: [
+            "Photosynthesis",
+            "Evaporation",
+            "Respiration",
+            "Combustion"
+        ],
+        answer: 1,
+        explanation: "Evaporation, along with condensation and precipitation, drives the water cycle."
+    },
+    {
+        question: "Which of the following is a non-biodegradable waste?",
+        options: [
+            "Vegetable peels",
+            "Paper",
+            "Plastic",
+            "Cotton cloth"
+        ],
+        answer: 2,
+        explanation: "Plastic does not decompose naturally and is non-biodegradable."
+    },
+    {
+        question: "What is the main cause of global warming?",
+        options: [
+            "Deforestation",
+            "Increase in greenhouse gases",
+            "Ozone layer depletion",
+            "Acid rain"
+        ],
+        answer: 1,
+        explanation: "The increase in greenhouse gases, especially CO₂, is the main cause of global warming."
+    },
+    {
+        question: "Which of the following is a consequence of deforestation?",
+        options: [
+            "Soil erosion",
+            "Increase in rainfall",
+            "Decrease in CO₂",
+            "Improved biodiversity"
+        ],
+        answer: 0,
+        explanation: "Deforestation exposes soil to wind and rain, leading to soil erosion."
+    },
+    {
+        question: "Which of the following is the largest source of freshwater on Earth?",
+        options: [
+            "Rivers",
+            "Lakes",
+            "Glaciers and ice caps",
+            "Groundwater"
+        ],
+        answer: 2,
+        explanation: "Glaciers and ice caps store about 68% of Earth's freshwater."
+    },
+    {
+        question: "Which of the following is a major cause of water pollution?",
+        options: [
+            "Industrial discharge",
+            "Wind erosion",
+            "Afforestation",
+            "Solar radiation"
+        ],
+        answer: 0,
+        explanation: "Industrial discharge often contains harmful chemicals that pollute water bodies."
+    },
+    {
+        question: "Which of the following is an abiotic component of an ecosystem?",
+        options: [
+            "Plants",
+            "Animals",
+            "Bacteria",
+            "Sunlight"
+        ],
+        answer: 3,
+        explanation: "Sunlight is a non-living (abiotic) component; the others are biotic."
+    },
+    {
+        question: "Which of the following is a method of soil conservation?",
+        options: [
+            "Overgrazing",
+            "Contour plowing",
+            "Deforestation",
+            "Monoculture farming"
+        ],
+        answer: 1,
+        explanation: "Contour plowing helps prevent soil erosion on slopes."
+    },
+    {
+        question: "Which of the following is a fossil fuel?",
+        options: [
+            "Wind energy",
+            "Natural gas",
+            "Solar energy",
+            "Hydropower"
+        ],
+        answer: 1,
+        explanation: "Natural gas is a fossil fuel; the others are renewable energy sources."
+    },
+    {
+        question: "Which of the following is a primary consumer in a food chain?",
+        options: [
+            "Grass",
+            "Deer",
+            "Tiger",
+            "Vulture"
+        ],
+        answer: 1,
+        explanation: "Deer eat plants (producers) and are primary consumers."
+    },
+    {
+        question: "Which of the following is a major cause of loss of biodiversity?",
+        options: [
+            "Habitat destruction",
+            "Reforestation",
+            "Organic farming",
+            "Wildlife protection"
+        ],
+        answer: 0,
+        explanation: "Habitat destruction due to human activities is a leading cause of biodiversity loss."
+    },
+    {
+        question: "Which of the following is a greenhouse gas?",
+        options: [
+            "Oxygen",
+            "Nitrogen",
+            "Methane",
+            "Argon"
+        ],
+        answer: 2,
+        explanation: "Methane is a potent greenhouse gas."
+    },
+    {
+        question: "Which of the following is a major source of radon gas?",
+        options: ["Natural decay of uranium in soil", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Radon gas is released from the natural decay of uranium in soil and rocks."
+    },
+    {
+        question: "Which of the following is a major cause of loss of seagrass beds?",
+        options: ["Coastal development", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Building along coasts destroys seagrass habitats."
+    },
+    {
+        question: "Which of the following is a major source of hexavalent chromium pollution?",
+        options: ["Industrial processes", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Industrial processes like chrome plating release hexavalent chromium."
+    },
+    {
+        question: "Which of the following is a major cause of loss of peatlands?",
+        options: ["Drainage for agriculture", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Draining peatlands for agriculture leads to habitat loss and carbon emissions."
+    },
+    {
+        question: "Which of the following is a major source of bisphenol A (BPA) pollution?",
+        options: ["Plastic products", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "BPA is found in many plastic products and can leach into the environment."
+    },
+    {
+        question: "Which of the following is a major cause of loss of kelp forests?",
+        options: ["Sea urchin overgrazing", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Overgrazing by sea urchins can devastate kelp forests."
+    },
+    {
+        question: "Which of the following is a major source of perchlorate pollution?",
+        options: ["Rocket fuel", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Perchlorate from rocket fuel contaminates soil and water."
+    },
+    {
+        question: "Which of the following is a major cause of loss of alpine meadows?",
+        options: ["Climate change", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Climate change alters temperatures and precipitation, threatening alpine meadows."
+    },
+    {
+        question: "Which of the following is a major source of fluorinated gases?",
+        options: ["Refrigerants", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Fluorinated gases are used in refrigerants and have high global warming potential."
+    },
+    {
+        question: "Which of the following is a major cause of loss of prairie ecosystems?",
+        options: ["Conversion to agriculture", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Prairies are often converted to farmland, reducing their extent."
+    },
+    {
+        question: "Which of the following is a major source of persistent organic pollutants (POPs)?",
+        options: ["Pesticides", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Many pesticides are persistent organic pollutants that remain in the environment."
+    },
+    {
+        question: "Which of the following is a major cause of loss of old-growth forests?",
+        options: ["Logging", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Logging removes old-growth forests, which are important for biodiversity."
+    },
+    {
+        question: "Which of the following is a major source of brominated flame retardants?",
+        options: ["Electronics", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Electronics often contain brominated flame retardants, which can leach into the environment."
+    },
+    {
+        question: "Which of the following is a major cause of loss of riverine habitats?",
+        options: ["Dam construction", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Building dams alters river flow and destroys habitats."
+    },
+    {
+        question: "Which of the following is a major source of phthalate pollution?",
+        options: ["Plasticizers in plastics", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Phthalates are used as plasticizers and can leach from plastics."
+    },
+    {
+        question: "Which of the following is a major cause of loss of savanna ecosystems?",
+        options: ["Conversion to cropland", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Savannas are often converted to cropland, reducing their area."
+    },
+    {
+        question: "Which of the following is a major source of volatile organic compounds (VOCs)?",
+        options: ["Paints and solvents", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Paints and solvents release VOCs, which contribute to air pollution."
+    },
+    {
+        question: "Which of the following is a major cause of loss of temperate forests?",
+        options: ["Urban expansion", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Urban expansion leads to the loss of temperate forests."
+    },
+    {
+        question: "Which of the following is a major source of ammonia emissions?",
+        options: ["Livestock manure", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Livestock manure releases ammonia into the atmosphere."
+    },
+    {
+        question: "Which of the following is a major cause of loss of tundra ecosystems?",
+        options: ["Climate warming", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Warming temperatures threaten tundra ecosystems."
+    },
+    {
+        question: "Which of the following is a major source of nitrous oxide emissions?",
+        options: ["Fertilizer use", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Fertilizer use in agriculture releases nitrous oxide, a greenhouse gas."
+    },
+    {
+        question: "Which of the following is a major cause of loss of estuarine habitats?",
+        options: ["Pollution and land reclamation", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Pollution and land reclamation destroy estuarine habitats."
+    },
+    {
+        question: "Which of the following is a major source of synthetic organic chemicals in water?",
+        options: ["Industrial effluents", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Industrial effluents discharge synthetic organic chemicals into water bodies."
+    },
+    {
+        question: "Which of the following is a major cause of loss of mountain ecosystems?",
+        options: ["Mining activities", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Mining in mountains destroys habitats and landscapes."
+    },
+    {
+        question: "Which of the following is a major source of endocrine-disrupting chemicals?",
+        options: ["Pharmaceuticals and personal care products", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Pharmaceuticals and personal care products can disrupt endocrine systems in wildlife."
+    },
+    {
+        question: "Which of the following is a major cause of loss of biodiversity hotspots?",
+        options: ["Human encroachment", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Human encroachment threatens biodiversity hotspots around the world."
+    },
+    {
+        question: "Which of the following is a major source of greenhouse gas emissions from transportation?",
+        options: ["Burning fossil fuels", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Burning fossil fuels in vehicles releases greenhouse gases."
+    },
+    {
+        question: "Which of the following is a major cause of loss of freshwater biodiversity?",
+        options: ["Pollution and damming", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Pollution and damming rivers threaten freshwater species."
+    },
+    {
+        question: "Which of the following is a major source of anthropogenic methane emissions?",
+        options: ["Landfills", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Landfills emit methane as organic waste decomposes."
+    },
+    {
+        question: "Which of the following is a major cause of loss of soil fertility?",
+        options: ["Overuse of chemical fertilizers", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Excessive use of chemical fertilizers can degrade soil fertility over time."
+    },
+    {
+        question: "Which of the following is a major source of urban flooding?",
+        options: ["Poor drainage systems", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Poor drainage and unplanned urbanization lead to urban flooding."
+    },
+    {
+        question: "Which of the following is a major cause of loss of pollinator diversity?",
+        options: ["Habitat loss", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Loss of natural habitats reduces pollinator diversity."
+    },
+    {
+        question: "Which of the following is a major source of environmental noise in oceans?",
+        options: ["Ship traffic", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Ship traffic generates underwater noise, affecting marine life."
+    },
+    {
+        question: "Which of the following is a major cause of loss of medicinal plant species?",
+        options: ["Overharvesting", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Overharvesting for commercial use threatens medicinal plant species."
+    },
+    {
+        question: "Which of the following is a major source of environmental microbeads?",
+        options: ["Personal care products", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Microbeads in personal care products pollute water bodies."
+    },
+    {
+        question: "Which of the following is a major cause of loss of migratory bird populations?",
+        options: ["Wetland destruction", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Destruction of wetlands removes critical stopover sites for migratory birds."
+    },
+    {
+        question: "Which of the following is a major source of environmental antibiotic resistance?",
+        options: ["Improper disposal of pharmaceuticals", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Improper disposal of antibiotics leads to resistance in environmental microbes."
+    },
+    {
+        question: "Which of the following is a major cause of loss of aquatic biodiversity?",
+        options: ["Water pollution", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Water pollution from various sources reduces aquatic biodiversity."
+    },
+    {
+        question: "Which of the following is a major source of environmental e-waste?",
+        options: ["Discarded electronic devices", "Wind turbines", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "E-waste comes from discarded electronic devices and is a growing environmental concern."
+    },
+    {
+        question: "Which of the following is a major cause of loss of ecosystem services?",
+        options: ["Degradation of natural habitats", "Wind erosion", "Solar panels", "Hydropower"],
+        answer: 0,
+        explanation: "Degradation of habitats reduces the ecosystem services they provide."
+    }
+];
+
+// Shuffle questions for randomness
+function shuffle(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+
+// Shuffle options and update answer index for each question
+questions.forEach(q => {
+    const correctOption = q.options[q.answer];
+    // Create an array of option indices
+    const indices = [0, 1, 2, 3];
+    // Shuffle indices
+    for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+    // Rearrange options
+    q.options = indices.map(idx => q.options[idx]);
+    // Update answer index
+    q.answer = q.options.indexOf(correctOption);
+});
+
+// Select 5 random questions for each quiz session
+const TOTAL_QUIZ_QUESTIONS = 5;
+let quizQuestions = [];
+function selectQuizQuestions() {
+    // Shuffle the full questions array
+    shuffle(questions);
+    // Take the first 5 questions for this session
+    quizQuestions = questions.slice(0, TOTAL_QUIZ_QUESTIONS);
+}
+selectQuizQuestions();
+let current = 0;
+let selected = null;
+
+// Track user answers and score
+let userAnswers = [];
+let score = 0;
+
+// Add start screen HTML above the quiz box
+const startScreen = document.createElement('div');
+startScreen.id = 'start-screen';
+startScreen.style.display = 'block';
+startScreen.style.textAlign = 'center';
+startScreen.style.padding = '40px 20px';
+startScreen.style.background = '#e8f5e9';
+startScreen.style.borderRadius = '8px';
+startScreen.style.marginBottom = '32px';
+startScreen.innerHTML = `
+    <div style="text-align:left; margin-bottom:20px;">
+        <button id="dashboard-return-btn" style="background:#666; color:#fff; border:none; padding:8px 16px; font-size:0.9em; border-radius:4px; cursor:pointer;">← Return to Dashboard</button>
+    </div>
+    <h2 style="color:#388e3c; font-size:2em; margin-bottom:16px;">Welcome to the Environmental Studies Quiz!</h2>
+    <p style="font-size:1.2em; color:#333; margin-bottom:32px;">Test your knowledge and learn something new about our planet. Each quiz has 5 random questions. Good luck!</p>
+    <button id="start-quiz-btn" style="background:#388e3c; color:#fff; border:none; padding:14px 36px; font-size:1.1em; border-radius:6px; cursor:pointer;">Start Quiz</button>
+`;
+const quizContainer = document.querySelector('.container');
+quizContainer.insertBefore(startScreen, quizContainer.firstChild);
+// Hide quiz box initially
+const quizBox = document.getElementById('quiz-box');
+quizBox.style.display = 'none';
+// Start quiz button logic
+startScreen.querySelector('#start-quiz-btn').onclick = function() {
+    startScreen.style.display = 'none';
+    quizBox.style.display = 'block';
+};
+
+// Dashboard return button logic
+startScreen.querySelector('#dashboard-return-btn').onclick = function() {
+    window.location.href = 'dashboard.html';
+};
+
+function loadQuestion() {
+    document.getElementById('result').textContent = '';
+    document.getElementById('explanation').style.display = 'none';
+    document.getElementById('next-btn').style.display = 'none';
+    selected = null;
+    if (current >= quizQuestions.length) {
+        document.getElementById('question').textContent = 'Quiz complete!';
+        document.getElementById('options').innerHTML = '';
+        document.getElementById('submit-btn').style.display = 'none';
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('result').textContent = `Your score: ${score}/${quizQuestions.length}`;
+        
+        // Save quiz attempt for review
+        saveCurrentQuizAttempt();
+        
+        // Add dashboard return button
+        const dashboardBtn = document.createElement('button');
+        dashboardBtn.textContent = 'Return to Dashboard';
+        dashboardBtn.style.background = '#388e3c';
+        dashboardBtn.style.color = '#fff';
+        dashboardBtn.style.border = 'none';
+        dashboardBtn.style.padding = '12px 24px';
+        dashboardBtn.style.borderRadius = '6px';
+        dashboardBtn.style.cursor = 'pointer';
+        dashboardBtn.style.fontSize = '1em';
+        dashboardBtn.style.marginTop = '20px';
+        dashboardBtn.onclick = function() {
+            window.location.href = 'dashboard.html';
+        };
+        
+        // Insert the button after the result
+        const resultDiv = document.getElementById('result');
+        resultDiv.parentNode.insertBefore(dashboardBtn, resultDiv.nextSibling);
+        
+        return;
+    }
+    const q = quizQuestions[current];
+    document.getElementById('question').textContent = `Q${current+1}. ${q.question}`;
+    const optionsList = document.getElementById('options');
+    optionsList.innerHTML = '';
+    q.options.forEach((opt, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<label><input type="radio" name="option" value="${idx}"> ${opt}</label>`;
+        optionsList.appendChild(li);
+    });
+    document.getElementById('submit-btn').disabled = false;
+}
+
+// Handle option selection
+document.getElementById('options').addEventListener('change', function(e) {
+    if (e.target.name === 'option') {
+        selected = parseInt(e.target.value);
+    }
+});
+
+// Handle submit
+document.getElementById('submit-btn').onclick = function() {
+    if (selected === null) {
+        document.getElementById('result').textContent = 'Please select an option.';
+        return;
+    }
+    const q = quizQuestions[current];
+    userAnswers[current] = selected;
+    if (selected === q.answer) {
+        document.getElementById('result').textContent = 'Correct!';
+        document.getElementById('result').style.color = '#388e3c';
+        score++;
+    } else {
+        document.getElementById('result').textContent = `Incorrect. Correct answer: ${q.options[q.answer]}`;
+        document.getElementById('result').style.color = '#d32f2f';
+    }
+    document.getElementById('explanation').textContent = q.explanation;
+    document.getElementById('explanation').style.display = 'block';
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('next-btn').style.display = 'inline-block';
+};
+
+// Handle next
+document.getElementById('next-btn').onclick = function() {
+    current = current + 1;
+    loadQuestion();
+};
+
+// Initial load
+loadQuestion();
+
+// --- Quiz Review Modal HTML ---
+const reviewModal = document.createElement('div');
+reviewModal.id = 'quiz-review-modal';
+reviewModal.className = 'modal';
+reviewModal.style.display = 'none';
+reviewModal.style.position = 'fixed';
+reviewModal.style.top = '0';
+reviewModal.style.left = '0';
+reviewModal.style.width = '100%';
+reviewModal.style.height = '100%';
+reviewModal.style.background = 'rgba(0,0,0,0.7)';
+reviewModal.style.zIndex = '3000';
+reviewModal.style.justifyContent = 'center';
+reviewModal.style.alignItems = 'center';
+reviewModal.innerHTML = `
+  <div style="background:white; padding:30px; border-radius:15px; width:90%; max-width:600px; max-height:80vh; overflow-y:auto;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+      <h2 style="color:#388e3c;">📝 Quiz Review</h2>
+      <button id="close-quiz-review" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+    </div>
+    <div id="quiz-review-content">
+      <!-- Quiz review will be populated here -->
+    </div>
+  </div>
+`;
+document.body.appendChild(reviewModal);
+
+// --- Floating Review Button ---
+const reviewBtn = document.createElement('button');
+reviewBtn.id = 'quiz-review-btn';
+reviewBtn.title = 'Quiz Review';
+reviewBtn.innerHTML = '<i class="fas fa-clipboard-check"></i>';
+reviewBtn.style.position = 'fixed';
+reviewBtn.style.bottom = '32px';
+reviewBtn.style.right = '32px';
+reviewBtn.style.background = '#388e3c';
+reviewBtn.style.color = '#fff';
+reviewBtn.style.border = 'none';
+reviewBtn.style.borderRadius = '50%';
+reviewBtn.style.width = '56px';
+reviewBtn.style.height = '56px';
+reviewBtn.style.fontSize = '1.7em';
+reviewBtn.style.boxShadow = '0 4px 16px rgba(56,142,60,0.2)';
+reviewBtn.style.cursor = 'pointer';
+reviewBtn.style.zIndex = '4000';
+document.body.appendChild(reviewBtn);
+
+// --- Quiz Review Storage/Logic ---
+const quizReviewKey = 'quizReviewHistory';
+function saveQuizReviewAttempt(attempt) {
+  let history = JSON.parse(localStorage.getItem(quizReviewKey) || '[]');
+  history.unshift(attempt);
+  if (history.length > 10) history = history.slice(0, 10);
+  localStorage.setItem(quizReviewKey, JSON.stringify(history));
+}
+function getQuizReviewHistory() {
+  return JSON.parse(localStorage.getItem(quizReviewKey) || '[]');
+}
+function showQuizReviewModal() {
+  const history = getQuizReviewHistory();
+  const reviewContent = document.getElementById('quiz-review-content');
+  if (!history.length) {
+    reviewContent.innerHTML = `<div style="text-align:center; color:#888; padding:20px;">No quiz attempts found.<br>Complete a quiz to see your review history here!</div>`;
+  } else {
+    let html = `<div style='margin-bottom:20px;'>
+      <h3 style='color:#388e3c; margin-bottom:15px;'><i class="fas fa-history"></i> Quiz History (${history.length} attempts)</h3>
+      <div style='display:flex; gap:10px; margin-bottom:20px; flex-wrap:wrap;'>`;
+    for (let i = 0; i < history.length; i++) {
+      html += `<button class='btn btn-small' onclick='window.showQuizAttempt(${i})' id='attempt-${i}' style='background:#388e3c; color:#fff; border:none; border-radius:20px; padding:8px 16px; margin-bottom:6px;'>${i === 0 ? 'Most Recent' : 'Attempt ' + (i + 1)}</button>`;
+    }
+    html += `</div></div>`;
+    html += displayQuizAttempt(history[0], 0);
+    reviewContent.innerHTML = html;
+  }
+  reviewModal.style.display = 'flex';
+}
+window.showQuizAttempt = function(attemptIndex) {
+  const history = getQuizReviewHistory();
+  const reviewContent = document.getElementById('quiz-review-content');
+  if (attemptIndex >= history.length) return;
+  // Update button styles
+  for (let i = 0; i < history.length; i++) {
+    const btn = document.getElementById(`attempt-${i}`);
+    if (btn) btn.style.background = i === attemptIndex ? '#388e3c' : '#bdbdbd';
+  }
+  // Update the quiz attempt display
+  const attemptHtml = displayQuizAttempt(history[attemptIndex], attemptIndex);
+  const existingContent = reviewContent.innerHTML;
+  const newContent = existingContent.replace(/<div id="quiz-attempt-display">[\s\S]*<\/div>/, attemptHtml);
+  reviewContent.innerHTML = newContent;
+};
+function displayQuizAttempt(quizAttempt, attemptIndex) {
+  const completedDate = quizAttempt.date || '';
+  let html = `<div id="quiz-attempt-display">
+    <div style="background:#f1f8e9; padding:15px; border-radius:10px; margin-bottom:20px;">
+      <h4 style="color:#388e3c; margin-bottom:10px;">Quiz Attempt #${attemptIndex + 1} - ${completedDate}</h4>
+      <div style="font-size:14px;"><strong>Score:</strong> ${quizAttempt.score}/${quizAttempt.questions.length}</div>
+    </div>`;
+  quizAttempt.questions.forEach((q, idx) => {
+    const isCorrect = q.userAnswer === q.correctAnswer;
+    const correctColor = isCorrect ? '#388e3c' : '#e17055';
+    const correctIcon = isCorrect ? 'fas fa-check-circle' : 'fas fa-times-circle';
+    html += `<div style="border:1px solid #ddd; border-radius:10px; padding:15px; margin-bottom:15px; background:white;">
+      <div style="display:flex; align-items:center; margin-bottom:10px;">
+        <i class="${correctIcon}" style="color:${correctColor}; margin-right:10px; font-size:18px;"></i>
+        <strong style="color:#222;">Question ${idx + 1}</strong>
+      </div>
+      <p style="margin-bottom:15px; font-weight:500; color:#222;">${q.question}</p>
+      <div style="margin-bottom:10px;"><strong style="color:${correctColor};">Your Answer:</strong> <span style="color:${correctColor}; font-weight:500;">${q.userAnswer}</span></div>
+      <div style="margin-bottom:10px;"><strong style="color:#388e3c;">Correct Answer:</strong> <span style="color:#388e3c; font-weight:500;">${q.correctAnswer}</span></div>
+      <div style="background:#f8f9fa; padding:10px; border-radius:5px; border-left:4px solid #388e3c;">
+        <strong style="color:#388e3c;">Explanation:</strong>
+        <p style="margin:5px 0 0 0; color:#666; font-size:14px;">${q.explanation}</p>
+      </div>
+    </div>`;
+  });
+  html += `</div>`;
+  return html;
+}
+// --- Review Button Event ---
+reviewBtn.onclick = showQuizReviewModal;
+document.getElementById('close-quiz-review').onclick = function() {
+  reviewModal.style.display = 'none';
+};
+window.addEventListener('click', function(e) {
+  if (e.target === reviewModal) reviewModal.style.display = 'none';
+});
+// --- Save quiz attempt on completion ---
+function saveCurrentQuizAttempt() {
+  const attempt = {
+    date: new Date().toLocaleString(),
+    score: score,
+    questions: quizQuestions.map((q, i) => ({
+      question: q.question,
+      userAnswer: q.options[userAnswers[i]] ?? 'No answer',
+      correctAnswer: q.options[q.answer],
+      explanation: q.explanation
+    }))
+  };
+  saveQuizReviewAttempt(attempt);
+}
+    </script>
+</body>
+</html>

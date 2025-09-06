@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prakriti Quest - Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #00b894;
+            --primary-dark: #00916e;
+            --secondary: #0984e3;
+            --secondary-dark: #0652dd;
+            --accent: #fd6e53;
+            --accent-dark: #e17055;
+            --yellow: #ffe066;
+            --yellow-dark: #f9ca24;
+            --purple: #a29bfe;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #2c5530;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: #4CAF50;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a, .nav-link {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        nav a:hover, .nav-link:hover, nav a.active, .nav-link.active {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-profile {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--secondary);
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+
+        .user-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .user-title {
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .eco-points {
+            background: var(--light);
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .eco-points span {
+            color: var(--primary);
+        }
+
+        .main-content {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light);
+            font-size: 24px;
+        }
+
+        .quests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .quest-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .quest-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .quest-header {
+            padding: 15px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quest-water {
+            background: var(--secondary);
+        }
+
+        .quest-waste {
+            background: var(--accent);
+        }
+
+        .quest-energy {
+            background: var(--yellow);
+            color: var(--dark);
+        }
+
+        .quest-biodiversity {
+            background: var(--purple);
+        }
+
+        .quest-body {
+            padding: 20px;
+        }
+
+        .quest-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .quest-desc {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .quest-progress {
+            background: var(--light);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .quest-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #2196F3, #1976D2);
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(76, 175, 80, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .impact-section {
+            background: var(--light);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .impact-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        .stat {
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: var(--light);
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .badge i {
+            color: var(--yellow);
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            padding: 15px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .action-btn i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Actions Grid Styles */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary);
+        }
+
+        .action-icon {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            position: relative;
+        }
+
+        .action-icon::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .action-body {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .action-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .action-desc {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+            line-height: 1.5;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .log-action {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .log-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .action-impact {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .quests-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <span>Prakriti Quest</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="quest.html" class="nav-link">Quest</a></li>
+                    <li><a href="environmental-actions.html" class="nav-link">Environmental Actions</a></li>
+                    <li><a href="#" id="leaderboard-btn" class="nav-link">Leaderboard</a></li>
+                    <li><a href="#" id="logout-btn" class="nav-link">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <div class="user-profile">
+                    <div class="user-avatar" id="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-name" id="user-name">Loading...</div>
+                    <div class="user-title">Eco Warrior</div>
+                    <div class="eco-points">
+                        Eco Points: <span id="user-points">0</span>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="window.location.href='quiz.html'">
+                        <i class="fas fa-brain"></i>
+                        <div>Take Quiz</div>
+                    </button>
+                    <button class="action-btn" id="daily-checkin">
+                        <i class="fas fa-calendar-check"></i>
+                        <div>Daily Check-in</div>
+                    </button>
+                </div>
+
+                <div class="badges" id="user-badges">
+                    <!-- Badges will be populated here -->
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Website Features Section -->
+                <h2 class="section-title">🌟 Website Features</h2>
+                <div class="actions-grid">
+                    <!-- Quiz Feature -->
+                    <div class="action-card">
+                        <div class="action-icon" style="background: var(--secondary);">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="action-body">
+                            <h4 class="action-title">🧠 Environmental Quiz</h4>
+                            <p class="action-desc">Test your knowledge with 100+ unique environmental studies questions</p>
+                            <button class="log-action" onclick="window.location.href='quiz.html'">Take Quiz</button>
+                        </div>
+                    </div>
+
+                    <!-- Quest Feature -->
+                    <div class="action-card">
+                        <div class="action-icon" style="background: var(--primary);">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <div class="action-body">
+                            <h4 class="action-title">🗺️ Environmental Quest</h4>
+                            <p class="action-desc">Embark on interactive quests to learn about environmental conservation</p>
+                            <button class="log-action" onclick="window.location.href='quest.html'">Start Quest</button>
+                        </div>
+                    </div>
+
+                    <!-- Actions Feature -->
+                    <div class="action-card">
+                        <div class="action-icon" style="background: var(--accent);">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="action-body">
+                            <h4 class="action-title">🌱 Environmental Actions</h4>
+                            <p class="action-desc">Log your eco-friendly actions and track your environmental impact</p>
+                            <button class="log-action" onclick="window.location.href='environmental-actions.html'">View Actions</button>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Feature -->
+                    <div class="action-card">
+                        <div class="action-icon" style="background: var(--yellow); color: var(--dark);">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="action-body">
+                            <h4 class="action-title">🏆 Leaderboard</h4>
+                            <p class="action-desc">Compete with other users and see who's making the biggest impact</p>
+                            <button class="log-action" id="leaderboard-feature-btn">View Leaderboard</button>
+                        </div>
+                    </div>
+
+                    <!-- Progress Tracking Feature -->
+                    <div class="action-card">
+                        <div class="action-icon" style="background: var(--purple);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="action-body">
+                            <h4 class="action-title">📊 Progress Tracking</h4>
+                            <p class="action-desc">Monitor your eco-points, badges, and environmental impact over time</p>
+                            <button class="log-action" onclick="showProgressModal()">View Progress</button>
+                        </div>
+                    </div>
+
+                    <!-- Community Feature -->
+                    <div class="action-card">
+                        <div class="action-icon" style="background: var(--secondary);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="action-body">
+                            <h4 class="action-title">👥 Community</h4>
+                            <p class="action-desc">Connect with like-minded individuals working towards a greener future</p>
+                            <button class="log-action" onclick="showCommunityModal()">Join Community</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="impact-section">
+                    <h3 class="section-title">🎯 Your Progress Summary</h3>
+                    <div class="impact-stats">
+                        <div class="stat">
+                            <div class="stat-number" id="user-points-display">0</div>
+                            <div class="stat-label">Total Eco Points</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="badges-count">0</div>
+                            <div class="stat-label">Badges Earned</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-number" id="quiz-attempts">0</div>
+                            <div class="stat-label">Quiz Attempts</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div id="leaderboard-modal" class="modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center;">
+        <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--primary);">🏆 Leaderboard</h2>
+                <button id="close-leaderboard" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+            </div>
+            <div id="leaderboard-list">
+                <!-- Leaderboard items will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Review Modal -->
+    <div id="quiz-review-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:3000; justify-content:center; align-items:center;">
+        <div style="background:white; padding:30px; border-radius:15px; width:90%; max-width:600px; max-height:80vh; overflow-y:auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+                <h2 style="color:#00b894;">📝 Quest Review</h2>
+                <button id="close-quiz-review" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+            </div>
+            <div id="quiz-review-content">
+                <!-- Quiz review will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!currentUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Update user info
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-points').textContent = currentUser.points;
+            document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+
+            // Update progress summary stats
+            document.getElementById('user-points-display').textContent = currentUser.points;
+            document.getElementById('badges-count').textContent = currentUser.badges ? currentUser.badges.length : 0;
+            document.getElementById('quiz-attempts').textContent = currentUser.quizHistory ? currentUser.quizHistory.length : 0;
+
+            // Update badges
+            updateBadges();
+        });
+
+
+
+        function updateBadges() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const badgesContainer = document.getElementById('user-badges');
+            
+            badgesContainer.innerHTML = '';
+            
+            if (currentUser.badges && currentUser.badges.length > 0) {
+                currentUser.badges.forEach(badge => {
+                    const badgeElement = document.createElement('div');
+                    badgeElement.className = 'badge';
+                    badgeElement.innerHTML = `<i class="fas fa-award"></i> ${badge}`;
+                    badgesContainer.appendChild(badgeElement);
+                });
+            } else {
+                badgesContainer.innerHTML = '<div style="text-align: center; color: #666; font-size: 14px;">Complete quizzes to earn badges!</div>';
+            }
+        }
+
+        // Daily check-in functionality
+        document.getElementById('daily-checkin').addEventListener('click', function() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const today = new Date().toDateString();
+            const lastCheckin = currentUser.lastCheckin ? new Date(currentUser.lastCheckin).toDateString() : null;
+
+            if (lastCheckin === today) {
+                alert('You have already checked in today! Come back tomorrow for more points.');
+                return;
+            }
+
+            // Award daily points
+            currentUser.points += 50;
+            currentUser.lastCheckin = new Date().toISOString();
+
+            // Update localStorage
+            const users = JSON.parse(localStorage.getItem('users'));
+            const userIndex = users.findIndex(u => u.email === currentUser.email);
+            users[userIndex] = currentUser;
+            localStorage.setItem('users', JSON.stringify(users));
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+            // Update display
+            document.getElementById('user-points').textContent = currentUser.points;
+
+            alert('Daily check-in complete! You earned 50 eco points! 🌟');
+        });
+
+        // Leaderboard functionality
+        document.getElementById('leaderboard-btn').addEventListener('click', function() {
+            showLeaderboard();
+        });
+
+        document.getElementById('close-leaderboard').addEventListener('click', function() {
+            document.getElementById('leaderboard-modal').style.display = 'none';
+        });
+
+        function showLeaderboard() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const sortedUsers = users.sort((a, b) => b.points - a.points);
+            
+            const leaderboardList = document.getElementById('leaderboard-list');
+            leaderboardList.innerHTML = '';
+
+            sortedUsers.forEach((user, index) => {
+                const item = document.createElement('div');
+                item.style.cssText = 'display: flex; align-items: center; gap: 15px; padding: 15px; border-bottom: 1px solid #eee;';
+                
+                const rank = index + 1;
+                const rankColor = rank === 1 ? '#FFD700' : rank === 2 ? '#C0C0C0' : rank === 3 ? '#CD7F32' : '#666';
+                
+                item.innerHTML = `
+                    <div style="font-size: 20px; font-weight: bold; width: 30px; text-align: center; color: ${rankColor};">
+                        ${rank <= 3 ? (rank === 1 ? '🥇' : rank === 2 ? '🥈' : '🥉') : rank}
+                    </div>
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--secondary); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">
+                        ${user.name.charAt(0).toUpperCase()}
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: var(--dark);">${user.name}</div>
+                        <div style="font-size: 12px; color: #666;">${user.badges.join(', ') || 'No badges yet'}</div>
+                    </div>
+                    <div style="color: var(--primary); font-weight: bold; font-size: 16px;">
+                        ${user.points} pts
+                    </div>
+                `;
+                
+                leaderboardList.appendChild(item);
+            });
+
+            document.getElementById('leaderboard-modal').style.display = 'flex';
+        }
+
+        // Website features functionality
+        document.getElementById('leaderboard-feature-btn').addEventListener('click', function() {
+            showLeaderboard();
+        });
+
+        function showProgressModal() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; display: flex; justify-content: center; align-items: center;';
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="color: var(--primary);">📊 Your Progress</h2>
+                        <button onclick="this.closest('.modal').remove()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="color: var(--primary); margin-bottom: 10px;">Current Stats</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px;">
+                                <div>
+                                    <div style="font-size: 24px; font-weight: bold; color: var(--primary);">${currentUser.points}</div>
+                                    <div style="font-size: 12px; color: #666;">Eco Points</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 24px; font-weight: bold; color: var(--primary);">${currentUser.badges ? currentUser.badges.length : 0}</div>
+                                    <div style="font-size: 12px; color: #666;">Badges</div>
+                                </div>
+                                <div>
+                                    <div style="font-size: 24px; font-weight: bold; color: var(--primary);">${currentUser.quizHistory ? currentUser.quizHistory.length : 0}</div>
+                                    <div style="font-size: 12px; color: #666;">Quiz Attempts</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="background: var(--light); padding: 20px; border-radius: 10px;">
+                            <h4 style="color: var(--primary); margin-bottom: 15px;">Your Badges</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                                ${currentUser.badges && currentUser.badges.length > 0 ? 
+                                    currentUser.badges.map(badge => `<span style="background: var(--primary); color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px;">${badge}</span>`).join('') :
+                                    '<span style="color: #666;">No badges yet. Complete quizzes and actions to earn badges!</span>'
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.className = 'modal';
+            document.body.appendChild(modal);
+        }
+
+        function showCommunityModal() {
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; display: flex; justify-content: center; align-items: center;';
+            
+            modal.innerHTML = `
+                <div style="background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 500px; max-height: 80vh; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="color: var(--primary);">👥 Join Our Community</h2>
+                        <button onclick="this.closest('.modal').remove()" style="background: none; border: none; font-size: 24px; cursor: pointer;">&times;</button>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="background: var(--light); padding: 20px; border-radius: 10px; margin-bottom: 20px;">
+                            <h3 style="color: var(--primary); margin-bottom: 15px;">Connect with Eco Warriors</h3>
+                            <p style="color: #666; margin-bottom: 20px;">Join our community of environmental enthusiasts working together to make a positive impact on our planet.</p>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                                <div style="background: white; padding: 15px; border-radius: 10px;">
+                                    <i class="fas fa-users" style="font-size: 24px; color: var(--primary); margin-bottom: 10px;"></i>
+                                    <h4 style="margin-bottom: 5px;">Share Actions</h4>
+                                    <p style="font-size: 12px; color: #666;">Share your environmental actions with the community</p>
+                                </div>
+                                <div style="background: white; padding: 15px; border-radius: 10px;">
+                                    <i class="fas fa-comments" style="font-size: 24px; color: var(--primary); margin-bottom: 10px;"></i>
+                                    <h4 style="margin-bottom: 5px;">Discuss Ideas</h4>
+                                    <p style="font-size: 12px; color: #666;">Exchange ideas and tips for sustainable living</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn" onclick="alert('Community features coming soon! 🌱')" style="width: 100%;">
+                            Join Community (Coming Soon)
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            modal.className = 'modal';
+            document.body.appendChild(modal);
+        }
+
+        // Logout functionality
+        document.getElementById('logout-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('currentUser');
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Quiz Review Modal logic
+function showQuizReviewModal() {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const reviewContent = document.getElementById('quiz-review-content');
+    
+    if (!currentUser || !currentUser.quizHistory || currentUser.quizHistory.length === 0) {
+        reviewContent.innerHTML = `
+            <div style="text-align: center; padding: 20px; color: #666;">
+                <i class="fas fa-clipboard-list" style="font-size: 48px; margin-bottom: 15px; color: #ddd;"></i>
+                <h3>No Quest History Found</h3>
+                <p>Complete some quests to see your review history here!</p>
+                <button class="btn btn-small" onclick="window.location.href='quizzes.html'" style="margin-top: 15px;">
+                    Take a Quiz
+                </button>
+            </div>
+        `;
+    } else {
+        let html = `
+            <div style="margin-bottom: 20px;">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">
+                    <i class="fas fa-history"></i> Quest History (${currentUser.quizHistory.length} attempts)
+                </h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                    <button class="btn btn-small" onclick="showQuizAttempt(0)" id="attempt-0" style="background: var(--primary);">
+                        Most Recent
+                    </button>
+        `;
+        
+        // Add buttons for other attempts
+        for (let i = 1; i < Math.min(currentUser.quizHistory.length, 5); i++) {
+            html += `<button class="btn btn-small" onclick="showQuizAttempt(${i})" id="attempt-${i}">Attempt ${i + 1}</button>`;
+        }
+        
+        html += `</div></div>`;
+        
+        // Show the most recent attempt by default
+        html += displayQuizAttempt(currentUser.quizHistory[0], 0);
+        
+        reviewContent.innerHTML = html;
+    }
+    
+    document.getElementById('quiz-review-modal').style.display = 'flex';
+}
+
+function showQuizAttempt(attemptIndex) {
+    const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+    const reviewContent = document.getElementById('quiz-review-content');
+    
+    if (attemptIndex >= currentUser.quizHistory.length) return;
+    
+    // Update button styles
+    document.querySelectorAll('[id^="attempt-"]').forEach(btn => {
+        btn.style.background = '';
+    });
+    document.getElementById(`attempt-${attemptIndex}`).style.background = 'var(--primary)';
+    
+    // Update the quiz attempt display
+    const attemptHtml = displayQuizAttempt(currentUser.quizHistory[attemptIndex], attemptIndex);
+    const existingContent = reviewContent.innerHTML;
+    const newContent = existingContent.replace(/<div id="quiz-attempt-display">[\s\S]*<\/div>/, attemptHtml);
+    reviewContent.innerHTML = newContent;
+}
+
+function displayQuizAttempt(quizAttempt, attemptIndex) {
+    const quizTypeNames = {
+        water: 'Water Conservation',
+        waste: 'Waste Management', 
+        energy: 'Energy Saving'
+    };
+    
+    const completedDate = new Date(quizAttempt.completedAt).toLocaleDateString();
+    const completedTime = new Date(quizAttempt.completedAt).toLocaleTimeString();
+    
+    let html = `
+        <div id="quiz-attempt-display">
+            <div style="background: var(--light); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">
+                    ${quizTypeNames[quizAttempt.quizType]} - Set ${quizAttempt.setNumber}
+                </h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; font-size: 14px;">
+                    <div><strong>Score:</strong> ${quizAttempt.score}/${quizAttempt.totalQuestions}</div>
+                    <div><strong>Points:</strong> ${quizAttempt.pointsEarned}</div>
+                    <div><strong>Date:</strong> ${completedDate}</div>
+                    <div><strong>Time:</strong> ${completedTime}</div>
+                </div>
+            </div>
+    `;
+    
+    quizAttempt.questions.forEach((question, index) => {
+        const isCorrect = question.isCorrect;
+        const correctColor = isCorrect ? '#4CAF50' : '#e17055';
+        const correctIcon = isCorrect ? 'fas fa-check-circle' : 'fas fa-times-circle';
+        
+        html += `
+            <div style="border: 1px solid #ddd; border-radius: 10px; padding: 15px; margin-bottom: 15px; background: white;">
+                <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                    <i class="${correctIcon}" style="color: ${correctColor}; margin-right: 10px; font-size: 18px;"></i>
+                    <strong style="color: var(--dark);">Question ${index + 1}</strong>
+                </div>
+                <p style="margin-bottom: 15px; font-weight: 500; color: var(--dark);">${question.question}</p>
+                
+                <div style="margin-bottom: 10px;">
+                    <strong style="color: ${correctColor};">Your Answer:</strong> 
+                    <span style="color: ${correctColor}; font-weight: 500;">${question.userAnswer}</span>
+                </div>
+                
+                <div style="margin-bottom: 10px;">
+                    <strong style="color: #4CAF50;">Correct Answer:</strong> 
+                    <span style="color: #4CAF50; font-weight: 500;">${question.correctAnswer}</span>
+                </div>
+                
+                <div style="background: #f8f9fa; padding: 10px; border-radius: 5px; border-left: 4px solid var(--primary);">
+                    <strong style="color: var(--primary);">Explanation:</strong>
+                    <p style="margin: 5px 0 0 0; color: #666; font-size: 14px;">${question.explanation}</p>
+                </div>
+            </div>
+        `;
+    });
+    
+    html += `</div>`;
+    return html;
+}
+
+// Add Quiz Review button to quick actions
+const quickActions = document.querySelector('.quick-actions');
+const reviewBtn = document.createElement('button');
+reviewBtn.className = 'action-btn';
+reviewBtn.innerHTML = `<i class="fas fa-clipboard-check"></i><div>Quest Review</div>`;
+reviewBtn.id = 'quiz-review-btn';
+quickActions.appendChild(reviewBtn);
+
+document.getElementById('quiz-review-btn').addEventListener('click', showQuizReviewModal);
+
+document.getElementById('close-quiz-review').addEventListener('click', function() {
+    document.getElementById('quiz-review-modal').style.display = 'none';
+    // Optionally clear quizResult after review
+    // localStorage.removeItem('quizResult');
+});
+
+// Close modal when clicking outside
+window.addEventListener('click', function(e) {
+    const quizModal = document.getElementById('quiz-review-modal');
+    if (e.target === quizModal) {
+        quizModal.style.display = 'none';
+    }
+});
+        // Close modals when clicking outside
+        window.addEventListener('click', function(e) {
+            const leaderboardModal = document.getElementById('leaderboard-modal');
+            if (e.target === leaderboardModal) {
+                leaderboardModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
